@@ -17,7 +17,6 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.DamageSource;
@@ -173,7 +172,7 @@ public class EntityLivingBaseMixin {
 
             if (living instanceof EntityPlayerMP) {
                 EntityPlayerMP playerMP = (EntityPlayerMP) living;
-                playerMP.addStat(StatList.getObjectUseStats(Items.TOTEM_OF_UNDYING));
+                playerMP.addStat(StatList.getObjectUseStats(event.getTotem().getItem()));
                 CriteriaTriggers.USED_TOTEM.trigger(playerMP, totem);
             }
 

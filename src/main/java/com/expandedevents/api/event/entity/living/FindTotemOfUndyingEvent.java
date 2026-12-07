@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.eventhandler.Cancelable;
  * fatal damage while the entity is not holding a Totem of Undying in their main or offhand.
  * <p>
  * This event is primarily intended for defining Totem of Undying items that are located in an inventory separate from
- * the entities mainhand or offhand.
+ * the entity's mainhand or offhand.
  * <p>
  * This event is not {@link Cancelable}.<br>
  * This Event does not have a {@link Result}.<br>
