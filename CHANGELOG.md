@@ -1,4 +1,11 @@
 # Changelog
+## 1.3.4
+### Added
+- Added `FindTotemOfUndyingEvent` used to search for other possible locations for the totem of undying
+- Added `TotemOfUndyingActivationEvent` used to modify Totem of Undying activation behavior
+
+---
+
 ## 1.3.3
 ### Added
 - Added `GenerateEnchantmentListEvent#getPlayer()` to access player directly
