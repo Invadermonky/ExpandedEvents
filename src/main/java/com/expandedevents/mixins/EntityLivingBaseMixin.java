@@ -4,14 +4,22 @@ import com.expandedevents.api.event.LivingBlockDamageEvent;
 import com.expandedevents.api.event.LivingSprintStartEvent;
 import com.expandedevents.api.event.LivingSprintStopEvent;
 import com.expandedevents.api.event.PlayerShieldDisabledEvent;
+import com.expandedevents.api.event.entity.living.FindTotemOfUndyingEvent;
+import com.expandedevents.api.event.entity.living.TotemOfUndyingActivationEvent;
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.stats.StatList;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraftforge.common.MinecraftForge;
@@ -140,4 +148,42 @@ public class EntityLivingBaseMixin {
             }
         }
     }
+
+    /*
+    ##############################################
+    Totem of Undying activation event handlers
+    ##############################################
+    */
+
+    @Definition(id = "itemstack", local = @Local(type = ItemStack.class, ordinal = 0))
+    @Expression("itemstack != null")
+    @Inject(method = "checkTotemDeathProtection", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0), cancellable = true)
+    private void injectTotemActivationEvent(DamageSource damageSource, CallbackInfoReturnable<Boolean> cir, @Local(ordinal = 0) ItemStack totem) {
+        EntityLivingBase living = this.expandedEvents$getThis();
+
+        if(totem == null) {
+            FindTotemOfUndyingEvent event = new FindTotemOfUndyingEvent(living, ItemStack.EMPTY);
+            MinecraftForge.EVENT_BUS.post(event);
+            totem = event.getTotem();
+        }
+
+        if(!totem.isEmpty()) {
+            TotemOfUndyingActivationEvent event = new TotemOfUndyingActivationEvent(living, totem);
+            MinecraftForge.EVENT_BUS.post(event);
+
+            if (living instanceof EntityPlayerMP) {
+                EntityPlayerMP playerMP = (EntityPlayerMP) living;
+                playerMP.addStat(StatList.getObjectUseStats(Items.TOTEM_OF_UNDYING));
+                CriteriaTriggers.USED_TOTEM.trigger(playerMP, totem);
+            }
+
+            living.setHealth(event.getPostActivationHealth());
+            if(event.shouldClearActivePotions()) {
+                living.clearActivePotions();
+            }
+            event.getActivationEffects().forEach(living::addPotionEffect);
+        }
+        cir.setReturnValue(!totem.isEmpty());
+    }
+
 }
