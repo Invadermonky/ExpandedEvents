@@ -12,6 +12,7 @@
     "BlockMushroomMixin" ,
     "ContainerEnchantmentLapisSlotMixin" ,
     "ContainerEnchantmentMixin" ,
+    "EntityArrowMixin" ,
     "EntityLivingBaseMixin" ,
     "EntityPlayerMixin" ,
     "FoodStatsMixin" ,
