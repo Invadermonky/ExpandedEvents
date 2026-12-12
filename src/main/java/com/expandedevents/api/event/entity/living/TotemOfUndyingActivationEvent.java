@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * TotemOfUndyingActivationEvent is fired in the {@link EntityLivingBase#checkTotemDeathProtection(DamageSource)} after
- * a Totem of Undying item is found in the mainhand, offhand, or via the {@link FindTotemOfUndyingEvent} event.
+ * a Totem of Undying item is found in the mainhand, offhand, or via the {@link TotemOfUndyingLocateEvent} event.
  * <p>
  * This event is not {@link Cancelable}.<br>
  * This Event does not have a {@link Result}.<br>

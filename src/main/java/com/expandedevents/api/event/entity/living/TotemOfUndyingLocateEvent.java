@@ -18,10 +18,10 @@ import net.minecraftforge.fml.common.eventhandler.Cancelable;
  * This Event does not have a {@link Result}.<br>
  * This event is fired on the {@link MinecraftForge#EVENT_BUS}.
  */
-public class FindTotemOfUndyingEvent extends LivingEvent {
+public class TotemOfUndyingLocateEvent extends LivingEvent {
     private ItemStack totem;
 
-    public FindTotemOfUndyingEvent(EntityLivingBase entity, ItemStack totem) {
+    public TotemOfUndyingLocateEvent(EntityLivingBase entity, ItemStack totem) {
         super(entity);
         this.totem = totem;
     }

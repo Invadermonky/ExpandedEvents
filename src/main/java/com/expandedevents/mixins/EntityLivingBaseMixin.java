@@ -4,7 +4,7 @@ import com.expandedevents.api.event.LivingBlockDamageEvent;
 import com.expandedevents.api.event.LivingSprintStartEvent;
 import com.expandedevents.api.event.LivingSprintStopEvent;
 import com.expandedevents.api.event.PlayerShieldDisabledEvent;
-import com.expandedevents.api.event.entity.living.FindTotemOfUndyingEvent;
+import com.expandedevents.api.event.entity.living.TotemOfUndyingLocateEvent;
 import com.expandedevents.api.event.entity.living.TotemOfUndyingActivationEvent;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -161,7 +161,7 @@ public class EntityLivingBaseMixin {
         EntityLivingBase living = this.expandedEvents$getThis();
 
         if(totem == null) {
-            FindTotemOfUndyingEvent event = new FindTotemOfUndyingEvent(living, ItemStack.EMPTY);
+            TotemOfUndyingLocateEvent event = new TotemOfUndyingLocateEvent(living, ItemStack.EMPTY);
             MinecraftForge.EVENT_BUS.post(event);
             totem = event.getTotem();
         }
