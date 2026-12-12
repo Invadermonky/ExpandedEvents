@@ -3,7 +3,7 @@
 ### Added
 - Added `PlayerPickupArrowEvent` used to control pickup logic when the player comes in contact with a motionless arrow entity
 ### Changed
-- `FindTotemOfUndyingEvent` has been refactored to `TotemOfUndyingLocateEvent` to standardize event names
+- Renamed `FindTotemOfUndyingEvent` to `TotemOfUndyingLocateEvent` to standardize event names
 
 ---
 
