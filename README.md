@@ -8,7 +8,10 @@ Expanded Events adds a number of new event handlers to Minecraft. This mod is fo
 - **[LivingBlockDamageEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/LivingBlockDamageEvent.java):** Fired whenever a living entity blocks damage with a shield. Can be used to modify shield behavior.
 - **[LivingSprintStartEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/LivingSprintStartEvent.java):** Fired whenever a living entity starts sprinting. Can be cancelled.
 - **[LivingSprintStopEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/LivingSprintStopEvent.java):** Fired whenever a living entity stops sprinting. Can be cancelled.
+- **[PlayerPickupArrowEvent]():** Fired whenever a player collides with an arrow that is in the ground and not moving. Can be cancelled.
 - **[PlayerShieldDisabledEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/PlayerShieldDisabledEvent.java):** Fired whenever a player's shield is about to be disabled by damage. Can be cancelled.
+- **[TotemOfUndyingActivationEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/entity/living/TotemOfUndyingActivationEvent.java):** Fired whenever a Totem of Undying is used to prevent a player's death.
+- **[TotemOfUndyingLocateEvent]():** Fired whenever the player is struck by fatal damage. Can be used to point to items in backpacks or bauble slots.
 - **[UpdateFoodStatsEvent](https://github.com/Invadermonky/ExpandedEvents/blob/master/src/main/java/com/expandedevents/api/event/UpdateFoodStatsEvent.java):** Fired whenever the player's food stats are updated. Can be used to cancel natural healing or reduce passive saturation drain.
 
 ## Features
