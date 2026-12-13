@@ -2,6 +2,7 @@ package com.expandedevents.api.event.entity.player;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.fml.common.eventhandler.Cancelable;
@@ -16,11 +17,13 @@ import net.minecraftforge.fml.common.eventhandler.Cancelable;
 @Cancelable
 public class PlayerPickupArrowEvent extends PlayerEvent {
     private final EntityArrow entityArrow;
+    private final ItemStack arrowStack;
     private final EntityArrow.PickupStatus originalPickupStatus;
 
-    public PlayerPickupArrowEvent(EntityPlayer player, EntityArrow entityArrow) {
+    public PlayerPickupArrowEvent(EntityPlayer player, EntityArrow entityArrow, ItemStack arrowStack) {
         super(player);
         this.entityArrow = entityArrow;
+        this.arrowStack = arrowStack;
         this.originalPickupStatus = entityArrow.pickupStatus;
     }
 
@@ -29,6 +32,13 @@ public class PlayerPickupArrowEvent extends PlayerEvent {
      */
     public EntityArrow getEntityArrow() {
         return entityArrow;
+    }
+
+    /**
+     * Returns the arrow contained within the EntityArrow.
+     */
+    public ItemStack getArrowStack() {
+        return arrowStack;
     }
 
     /**

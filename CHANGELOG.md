@@ -1,4 +1,10 @@
 # Changelog
+## 1.3.6
+### Added
+- Added `getArrowStack()` to `PlayerPickupArrowEvent` to return the arrow contained in the arrow entity
+
+---
+
 ## 1.3.5
 ### Added
 - Added `PlayerPickupArrowEvent` used to control pickup logic when the player comes in contact with a motionless arrow entity
